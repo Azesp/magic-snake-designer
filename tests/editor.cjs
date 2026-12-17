@@ -5,8 +5,7 @@ const fs=require('node:fs');
 const html=fs.readFileSync('dist/index.html','utf8');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size);
-const tutorials=[...html.matchAll(/class="tutorial-link" href="https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})" target="_blank" rel="noopener noreferrer"/g)].map(x=>x[1]);
-assert.equal(tutorials.length,7);assert.equal(new Set(tutorials).size,7);assert(html.includes('PLjj2iVecye095Db_FhumFIh-K8iu13kiF'));
+const {tutorials}=require('../dist/tutorials.js');assert.equal(tutorials.length,174);assert.equal(new Set(tutorials.map(t=>t.id)).size,174);assert(tutorials.every(t=>/^[A-Za-z0-9_-]{11}$/.test(t.id)));assert.equal(tutorials.filter(t=>t.kind==='slow').length,5);assert.equal(tutorials.filter(t=>t.kind.startsWith('combined')||t.kind.startsWith('mixed')).length,4);assert(html.includes('PLjj2iVecye095Db_FhumFIh-K8iu13kiF'));
 let frames=new Map(),seq=0,now=0;
 const ctx=new Proxy({}, {get:(o,k)=>o[k]??(()=>{}),set:(o,k,v)=>(o[k]=v,true)});
 class El{
@@ -28,19 +27,19 @@ const sandbox={document:{getElementById:id=>els[id],querySelectorAll:()=>buttons
  localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},navigator:{clipboard:{writeText:async()=>{}}},confirm:()=>true,
  requestAnimationFrame:fn=>{const id=++seq;frames.set(id,fn);return id},cancelAnimationFrame:id=>frames.delete(id),performance:{now:()=>now},setTimeout:()=>0,clearTimeout:()=>{},ResizeObserver:class{observe(){}},console};
 vm.createContext(sandbox);
-for(const p of ['dist/geometry.js','dist/app.js'])vm.runInContext(fs.readFileSync(p,'utf8'),sandbox,{filename:p});
+for(const p of ['dist/geometry.js','dist/tutorials.js','dist/app.js'])vm.runInContext(fs.readFileSync(p,'utf8'),sandbox,{filename:p});
 const tick=(ms)=>{now+=ms;const next=[...frames.values()];frames.clear();next.forEach(fn=>fn(now))};
 const code=()=>els.code.value;
 const submit={preventDefault(){}};
-assert.equal(code(),'0'.repeat(71));assert.equal(els.jointGrid.children.length,71);assert.equal(els.presets.children.length,42);
+assert.equal(code(),'0'.repeat(71));assert.equal(els.jointGrid.children.length,71);assert.equal(els.presets.children.length,53);
 els.next.onclick();assert.equal(els.jointTitle.textContent,'Joint 2');
 els.right.onclick();tick(100);assert.equal(code()[1],'1');
 els.undo.onclick();tick(500);assert.equal(code(),'0'.repeat(71));assert.equal(frames.size,0,'undo cancels active animation');
 els.redo.onclick();assert.equal(code()[1],'1');els.left.onclick();tick(500);assert.equal(code()[1],'0');
-els.shapeSearch.value='gun';els.shapeSearch.oninput();assert.equal(els.presets.children.filter(x=>!x.hidden).length,2);assert.match(els.shapeResults.textContent,/2 of 42/);
+els.shapeSearch.value='gun';els.shapeSearch.oninput();assert.equal(els.presets.children.filter(x=>!x.hidden).length,2);assert.match(els.shapeResults.textContent,/2 of 53/);
 els.presets.children.find(x=>x.children[0].children[1].textContent==='Toy pistol (gun) outline').children[1].onclick();assert.match(els.guideName.textContent,/Toy pistol/);assert.equal(els.recipeList.children.length,7);els.closeGuide.onclick();
 els.shapeSearch.value='';els.shapeCategory.value='Animals';els.shapeCategory.onchange();assert.equal(els.presets.children.filter(x=>!x.hidden).length,10);els.presets.children.find(x=>x.children[0].children[1].textContent==='Camel outline').children[1].onclick();assert.match(els.guideName.textContent,/Camel/);assert.equal(els.recipeList.children.length,19);els.closeGuide.onclick();
-els.shapeCategory.value='Compact 3D';els.shapeCategory.onchange();assert.equal(els.presets.children.filter(x=>!x.hidden).length,6);els.presets.children[0].children[1].onclick();assert.equal(els.recipeList.children.length,51);assert.match(els.recipeStatus.textContent,/15° intervals/);els.closeGuide.onclick();els.presets.children[1].children[1].onclick();assert.match(els.recipeStatus.textContent,/Experimental/);els.closeGuide.onclick();els.shapeSearch.value='nonexistent';els.shapeSearch.oninput();assert.match(els.shapeResults.textContent,/No matching shapes/);els.shapeSearch.value='';els.shapeCategory.value='All';els.shapeCategory.onchange();
+els.shapeCategory.value='Compact 3D';els.shapeCategory.onchange();assert.equal(els.presets.children.filter(x=>!x.hidden).length,6);els.presets.children.find(x=>x.children[0].children[1].textContent==='Compact toy pistol (gun)').children[1].onclick();assert.equal(els.recipeList.children.length,51);assert.match(els.recipeStatus.textContent,/15° intervals/);els.closeGuide.onclick();els.presets.children.find(x=>x.children[0].children[1].textContent==='Compact camel').children[1].onclick();assert.match(els.recipeStatus.textContent,/Experimental/);els.closeGuide.onclick();els.shapeSearch.value='nonexistent';els.shapeSearch.oninput();assert.match(els.shapeResults.textContent,/No matching shapes/);els.shapeSearch.value='';els.shapeCategory.value='All';els.shapeCategory.onchange();
 els.presets.children.find(x=>x.children[0].children[1].textContent==='Pixel heart').children[1].onclick();assert.equal(els.guide.open,true);assert.match(els.guideName.textContent,/Pixel heart/);assert.equal(els.recipeList.children.length,16);assert.match(els.recipeList.children[0].textContent,/Joint 3:/);assert.match(els.recipeList.children[1].textContent,/Joint 70:/);assert.match(els.recipeStatus.textContent,/overlap-free/);els.guideNext.onclick();tick(500);assert.match(els.guideText.textContent,/Joint 3:/);els.guideNext.onclick();tick(500);assert.match(els.guideText.textContent,/Joint 70:/);els.closeGuide.onclick();const preset=code();assert.notEqual(preset,'0'.repeat(71));
 els.saveTop.onclick();els.saveName.value='My design';els.saveForm.onsubmit(submit);assert.equal(JSON.parse(storage.get('snake72-saves'))[0].name,'My design');
 els.reset.onclick();assert.equal(code(),'0'.repeat(71));els.savedList.children[0].children[0].onclick();assert.equal(code(),preset);
@@ -51,4 +50,5 @@ els.instructions.onclick();assert.equal(els.guide.open,true);els.guideNext.oncli
 els.guidePrev.onclick();tick(500);assert.match(els.guideText.textContent,/Start with all/);
 els.guideNext.onclick();tick(100);els.closeGuide.onclick();tick(500);assert.equal(frames.size,0,'closing guide cancels animation');
 els.reset.onclick();assert.equal(code(),'0'.repeat(71));
+assert.equal(els.tutorialGrid.children.length,24);assert.match(els.tutorialResults.textContent,/174 of 174 videos/);els.tutorialNext.onclick();assert.match(els.tutorialResults.textContent,/Page 2/);els.tutorialSearch.value='camel';els.tutorialSearch.oninput();assert.equal(els.tutorialGrid.children.length,1);assert.equal(els.tutorialGrid.children[0].href,'https://www.youtube.com/watch?v=p1e8iHRP2SU');els.tutorialSearch.value='';els.tutorialType.value='multi';els.tutorialType.onchange();assert.equal(els.tutorialGrid.children.length,4);els.tutorialType.value='slow';els.tutorialType.onchange();assert.equal(els.tutorialGrid.children.length,5);els.tutorialSearch.value='missingxyz';els.tutorialSearch.oninput();assert.equal(els.tutorialGrid.children.length,0);
 console.log('PASS: editor joint controls, undo/redo, animation cancellation, search/category filters, pistol/camel direct ordered solutions, presets, save/load, invalid import, collisions and guide flow');

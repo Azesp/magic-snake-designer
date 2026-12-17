@@ -6,3 +6,5 @@ Initial product PR #2 merged at 9e7d4d8a15401b8a0450d736b5e017bfc8ba89cf; projec
 #3 scope expanded by owner: 36 total library recipes (30 outlines plus six starters). Local geometry tests validate every final and ordered stable intermediate pose, and the DOM double validates the gun search, animal filter, no-match status and direct camel/pistol numbered solutions. Real browser/physical validation and new-head CI and review pending.
 
 #5 local: 42 originals; 6 compact designs, 1 sampled at all 15° turn intervals and 5 experimental. Seven public 72-piece video links and owner-provided playlist. Local geometry and editor regressions pass; exact-head CI, independent review, deployment, physical and real-browser checks pending.
+
+#7: PR #6 merged at 83761f13f9c23aa447b078db1e6213d05b9f44fa, both push checks successful (49990011670 and 49990012272). Local 174-video catalogue and 53 original shapes (12 sampled-motion checks, including 11 new 3D geometries). Local geometry and DOM double checks passed. Exact-head CI, independent review and deployment pending. Source videos are not yet reconstructed.

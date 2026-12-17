@@ -76,3 +76,20 @@ $('copySteps').onclick=async()=>{const text=[name+' — 72 pieces','Start with t
 $('guideFocus').onclick=()=>{guideCam.focus=!guideCam.focus;guideCam.zoom=1;$('guideFocus').textContent=guideCam.focus?'Fit entire shape':'Focus joint';gDraw()};$('guideNext').onclick=()=>{stopPlay();go(step+1)};$('guidePrev').onclick=()=>{stopPlay();go(step-1)};$('guidePlay').onclick=()=>{if(playing){stopPlay();return}if(step===steps.length){step=0;gParts=model(zero())}playing=true;guideUpdate();if(!busy)go(step+1)};$('guideStart').onclick=()=>{gAnim();stopPlay();busy=false;step=0;gParts=model(zero());guideUpdate()};$('closeGuide').onclick=()=>$('guide').close();$('guide').onclose=()=>{gAnim();clearTimeout(playTimer);playing=false;busy=false};gestures($('guideCanvas'),guideCam,gDraw);
 try{const draft=JSON.parse(localStorage.getItem('snake72-draft'));if(draft&&valid(draft.code)){code=draft.code;name=typeof draft.name==='string'?draft.name:name}}catch{}
 renderSaves();update();new ResizeObserver(()=>{redraw();drawTiles();if($('guide').open)gDraw()}).observe($('scene'));filterShapes();
+
+// Catalogue uses public video identifiers, not copied folding methods.
+const tutorialPageSize=24;let tutorialPage=0;
+function renderTutorials(reset=false){
+ if(reset)tutorialPage=0;
+ const q=$('tutorialSearch').value.trim().toLowerCase(),type=$('tutorialType').value||'All';
+ const filtered=tutorials.filter(t=>(type==='All'||(type==='single'&&(t.kind==='single'||t.kind==='slow'))||(type==='slow'&&t.kind==='slow')||(type==='multi'&&t.kind!=='single'&&t.kind!=='slow'))&&[t.name,t.kind].join(' ').toLowerCase().includes(q));
+ const pages=Math.max(1,Math.ceil(filtered.length/tutorialPageSize));tutorialPage=Math.min(tutorialPage,pages-1);
+ const grid=$('tutorialGrid');grid.replaceChildren();
+ for(const t of filtered.slice(tutorialPage*tutorialPageSize,(tutorialPage+1)*tutorialPageSize)){
+  const link=document.createElement('a');link.className='tutorial-link';link.href='https://www.youtube.com/watch?v='+t.id;link.target='_blank';link.rel='noopener noreferrer';
+  const title=document.createElement('strong');title.textContent=t.name;const info=document.createElement('span');info.textContent=t.kind==='single'?'72 pieces · Watch ↗':t.kind==='slow'?'72 pieces · Slow tutorial ↗':t.kind+' · Watch ↗';link.append(title,info);grid.append(link);
+ }
+ $('tutorialResults').textContent=filtered.length?filtered.length+' of '+tutorials.length+' videos · Page '+(tutorialPage+1)+' of '+pages:'No matching tutorials.';
+ $('tutorialPrev').disabled=tutorialPage===0;$('tutorialNext').disabled=tutorialPage===pages-1;
+}
+$('tutorialSearch').oninput=()=>renderTutorials(true);$('tutorialType').onchange=()=>renderTutorials(true);$('tutorialPrev').onclick=()=>{if(tutorialPage>0)tutorialPage--;renderTutorials()};$('tutorialNext').onclick=()=>{if(!$('tutorialNext').disabled)tutorialPage++;renderTutorials()};renderTutorials();
