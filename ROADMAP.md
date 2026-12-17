@@ -8,3 +8,5 @@
 5. #7 completes observed playlist catalogue and adds 11 original 3D geometric patterns with sampled-motion checks. Next: obtain exact tutorial fold sequences with demonstrator evidence; do not represent approximations as those solutions.
 
 6. #9 partial: ordered signed notation, repeated turns, source-reference personal recipe save/replay, 45 sampled original paths. Finish the eight preview paths and independently reconstruct and compare each single-snake tutorial recipe using reliable source data. Track combined/mixed shapes separately; no inferred matches from titles.
+
+7. PR #10 extension: per-video coverage and direct guide alternatives for 28 references; 54 originals, 46 sampled. Use bounded planner and contribution procedure for target codes; collect and independently verify 170 exact single-snake references. Four mixed/combined entries need a different model.

@@ -81,18 +81,26 @@ renderSaves();update();new ResizeObserver(()=>{redraw();drawTiles();if($('guide'
 const tutorialPageSize=24;let tutorialPage=0;
 function renderTutorials(reset=false){
  if(reset)tutorialPage=0;
- const q=$('tutorialSearch').value.trim().toLowerCase(),type=$('tutorialType').value||'All';
- const filtered=tutorials.filter(t=>(type==='All'||(type==='single'&&(t.kind==='single'||t.kind==='slow'))||(type==='slow'&&t.kind==='slow')||(type==='multi'&&t.kind!=='single'&&t.kind!=='slow'))&&[t.name,t.kind].join(' ').toLowerCase().includes(q));
+ const q=$('tutorialSearch').value.trim().toLowerCase(),type=$('tutorialType').value||'All',status=$('tutorialStatus').value||'All';
+ const coverage=tutorials.map(t=>tutorialCoverage(t));$('coverageSummary').textContent=coverage.filter(c=>c.status==='reviewed').length+' of '+coverage.filter(c=>c.status!=='unsupported').length+' exact single-snake solutions reviewed · '+coverage.filter(c=>c.alternative).length+' playable original alternatives · '+coverage.filter(c=>c.status==='unsupported').length+' combined/mixed entries outside the 72-piece editor';
+ const filtered=tutorials.filter(t=>(type==='All'||(type==='single'&&(t.kind==='single'||t.kind==='slow'))||(type==='slow'&&t.kind==='slow')||(type==='multi'&&t.kind!=='single'&&t.kind!=='slow'))&&[t.name,t.kind].join(' ').toLowerCase().includes(q)&& (status==='All'||(status==='alternative'?!!tutorialCoverage(t).alternative:tutorialCoverage(t).status===status)));
  const pages=Math.max(1,Math.ceil(filtered.length/tutorialPageSize));tutorialPage=Math.min(tutorialPage,pages-1);
  const grid=$('tutorialGrid');grid.replaceChildren();
  for(const t of filtered.slice(tutorialPage*tutorialPageSize,(tutorialPage+1)*tutorialPageSize)){
   const link=document.createElement('a');link.className='tutorial-link';link.href='https://www.youtube.com/watch?v='+t.id;link.target='_blank';link.rel='noopener noreferrer';
-  const title=document.createElement('strong');title.textContent=t.name;const info=document.createElement('span');info.textContent=t.kind==='single'?'72 pieces · Watch ↗':t.kind==='slow'?'72 pieces · Slow tutorial ↗':t.kind+' · Watch ↗';link.append(title,info);grid.append(link);
+  const title=document.createElement('strong');title.textContent=t.name;const info=document.createElement('span');info.textContent=t.kind==='single'?'72 pieces · Watch ↗':t.kind==='slow'?'72 pieces · Slow tutorial ↗':t.kind+' · Watch ↗';link.append(title,info);
+  const c=tutorialCoverage(t),card=document.createElement('div');card.className='tutorial-card';card.append(link);
+  const state=document.createElement('span');state.className='tutorial-state';state.textContent=c.status==='reviewed'?'Reviewed reference match':c.status==='unsupported'?'Requires multiple or different puzzle sizes':'Exact solution pending';card.append(state);
+  if(c.recipe){const play=document.createElement('button');play.textContent='Play reviewed solution';play.onclick=()=>{try{const r={name:t.name,turns:c.recipe.turns},checked=validateRecipe(r);if(checked.code.join('')!==c.recipe.targetCode)throw Error('Reference target mismatch');playRecipe(r,checked)}catch(e){toast(e.message)}};card.append(play)}
+  if(c.alternative){const p=presets.find(p=>p.name===c.alternative&&p.motionSampled);if(p){const play=document.createElement('button');play.textContent='Play original: '+p.name;play.onclick=()=>{choosePreset(p);openGuide(p)};card.append(play)}}
+  if(c.status!=='unsupported'){const input=document.createElement('button');input.className='subtle';input.textContent='Import reference sequence';input.onclick=()=>openRecipeImport(t);card.append(input)}
+  const personal=loadRecipes().find(r=>r.source===t.id);if(personal){const play=document.createElement('button');play.textContent='Play personal recipe';play.onclick=()=>{try{playRecipe(personal)}catch(e){toast(e.message)}};card.append(play)}
+  grid.append(card);
  }
  $('tutorialResults').textContent=filtered.length?filtered.length+' of '+tutorials.length+' videos · Page '+(tutorialPage+1)+' of '+pages:'No matching tutorials.';
  $('tutorialPrev').disabled=tutorialPage===0;$('tutorialNext').disabled=tutorialPage===pages-1;
 }
-$('tutorialSearch').oninput=()=>renderTutorials(true);$('tutorialType').onchange=()=>renderTutorials(true);$('tutorialPrev').onclick=()=>{if(tutorialPage>0)tutorialPage--;renderTutorials()};$('tutorialNext').onclick=()=>{if(!$('tutorialNext').disabled)tutorialPage++;renderTutorials()};renderTutorials();
+$('tutorialSearch').oninput=()=>renderTutorials(true);$('tutorialType').onchange=()=>renderTutorials(true);$('tutorialStatus').onchange=()=>renderTutorials(true);$('tutorialPrev').onclick=()=>{if(tutorialPage>0)tutorialPage--;renderTutorials()};$('tutorialNext').onclick=()=>{if(!$('tutorialNext').disabled)tutorialPage++;renderTutorials()};renderTutorials();
 
 // Personal recipes are stored separately so a final-pose code never loses its folding order.
 function loadRecipes(){
@@ -112,14 +120,15 @@ function renderSavedRecipes(){
   const row=document.createElement('div');row.className='saved-item';
   const play=document.createElement('button');play.className='load';play.textContent=r.name+' · Play personal recipe';play.onclick=()=>{try{playRecipe(r)}catch(e){toast(e.message)}};
   const copy=document.createElement('button');copy.textContent='Copy notation';copy.onclick=async()=>{try{await navigator.clipboard.writeText(r.turns);toast('Notation copied')}catch{toast('Copy unavailable')}};
-  const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(confirm('Delete '+r.name+'?')){try{const all=loadRecipes();all.splice(i,1);localStorage.setItem('snake72-recipes',JSON.stringify(all));renderSavedRecipes()}catch{toast('Browser storage unavailable')}}};
+  const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(confirm('Delete '+r.name+'?')){try{const all=loadRecipes();all.splice(i,1);localStorage.setItem('snake72-recipes',JSON.stringify(all));renderSavedRecipes();renderTutorials()}catch{toast('Browser storage unavailable')}}};
   row.append(play,copy,del);
   const t=tutorials.find(t=>t.id===r.source);if(t){const a=document.createElement('a');a.href='https://www.youtube.com/watch?v='+t.id;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Reference: '+t.name;row.append(a)}
   list.append(row);
  }
 }
 for(const t of tutorials.filter(t=>t.kind==='single'||t.kind==='slow')){const option=document.createElement('option');option.value=t.id;option.textContent=t.name;$('recipeSource').append(option)}
-$('recipeImport').onclick=()=>{$('recipeName').value='';$('recipeSource').value='';$('recipeNumbering').value='joint';$('recipeInput').value='';$('recipeError').textContent='';$('recipeDialog').showModal()};
+function openRecipeImport(t){$('recipeName').value=t?.name??'';$('recipeSource').value=t?.id??'';$('recipeNumbering').value='joint';$('recipeInput').value='';$('recipeError').textContent='';$('recipeDialog').showModal()}
+$('recipeImport').onclick=()=>openRecipeImport();
 $('closeRecipe').onclick=()=>$('recipeDialog').close();
 $('recipeForm').onsubmit=e=>{
  e.preventDefault();
@@ -128,7 +137,7 @@ $('recipeForm').onsubmit=e=>{
   const source=$('recipeSource').value;if(source&&!tutorials.some(t=>t.id===source&&(t.kind==='single'||t.kind==='slow')))throw Error('Choose a single-snake reference');
   const r={name:n,turns:formatRecipe(parseRecipe($('recipeInput').value,$('recipeNumbering').value)),source};
   const checked=validateRecipe(r),all=loadRecipes();all.unshift(r);
-  try{localStorage.setItem('snake72-recipes',JSON.stringify(all.slice(0,100)));renderSavedRecipes()}catch{toast('Browser storage unavailable; playing without saving')}
+  try{localStorage.setItem('snake72-recipes',JSON.stringify(all.slice(0,100)));renderSavedRecipes();renderTutorials()}catch{toast('Browser storage unavailable; playing without saving')}
   $('recipeDialog').close();playRecipe(r,checked);
  }catch(e){$('recipeError').textContent=e.message}
 };

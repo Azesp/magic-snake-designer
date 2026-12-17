@@ -41,3 +41,10 @@ Under Video tutorial library, select **Import folding sequence**. Enter a name a
 - [Speedsolving Wiki: Snake](https://www.speedsolving.com/wiki/index.php/Snake) describes moving-piece numbering; confirm direction against the simulator before importing.
 
 No external code, illustration, or full recipe collection was reused. Do not label a personal reference-linked recipe as a verified match to the tutorial. Physical fit and continuous motion remain unverified.
+
+### Tutorial solution backlog and planner (PR #10 extension)
+The Tutorial solutions section now enumerates all 174 references by status, with a progress count and filter. For the 170 single-snake references, exact source match remains pending until evidence is reviewed; four combined/mixed entries require other puzzle configurations. 28 references have a one-tap independently modeled, sampled-motion alternative (including 26 existing and two open-ball entries). These alternatives are explicitly distinguished from the video solution. Personal imported paths remain local and do not count toward reviewed reference coverage.
+
+The 54th original design, **Three open ball clusters**, uses 72 pieces: three 20-piece near-spherical groups and two six-piece bridges. Its 59-move guide is checked at 15° intervals. It adapts the standard mathematical ball motif described in the [Speedsolving Snake wiki](https://www.speedsolving.com/wiki/index.php/Snake) into shortened groups and independently searched connecting orientations and fold order; it is not a verified reconstruction of either linked video.
+
+Authoring: `node scripts/plan-fold.cjs <71-digit-target>` attempts bounded reverse collision-checked search; a successful path is printed in importable joint notation. The planner needs a target code and may fail even for a feasible shape. See [tutorial solution contribution procedure](docs/tutorial-solutions.md).

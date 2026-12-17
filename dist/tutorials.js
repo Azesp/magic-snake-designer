@@ -871,4 +871,25 @@ const tutorials = [
   "kind": "single"
  }
 ];
-if(typeof module!=="undefined")module.exports={tutorials};
+// Reference coverage is deliberately separate from original/model-only alternatives.
+const originalAlternatives={
+ "oJ5EaNLPwlY":"Three open ball clusters","F6_VjstwhR8":"Three open ball clusters",
+ "p1e8iHRP2SU":'Camel outline',"MlWLlzs7aII":'Dog outline',"EGD4RgVqMOg":'Rabbit outline',
+ '9v0q0GEIFQM':'Compact toy pistol (gun)',"xTDSaX8d4w8":'Dog outline',"dhCw0L8H7-M":'Pixel heart',
+ "BWiY54R8-nA":'Turtle outline',"Mfc9Isv5Nwk":'Car outline',"e_zQMP9eEvQ":'Crown outline',
+ "dbmqFKqTPGE":'Butterfly outline',"CxCKPDEi0Xo":'Pixel heart',"NhoQRt4eDUQ":'Rocket outline',
+ '4a2PkJaNTOg':'Robot outline',"OgeTv4koSv4":'Square spring',"m1ZIAJn--_8":'Fish outline',"ZynWGQuH6dY":'House outline',
+ "rZCEGAvJx6E":'Pixel heart',"Kyok8rjnOL4":'Truck outline','1Z8o5CARdUI':'Car outline',"Ur06C6GZPUU":'Turtle outline',
+ "pz0pB8KUAmo":'Truck outline',"jLl4gtRD2ig":'Robot outline',"dDPPLASr1hY":'Truck outline',
+ "uxEJkfWigQk":'Turtle outline',"sGmUL4h3FUc":'Compact toy pistol (gun)',"g4Zk0WZ7aNA":'Rabbit outline'
+};
+// Populate only with source evidence and an independently reviewed visible target comparison.
+// Each record: {videoId, turns (simulator notation), targetCode (71 digits), evidence, review}.
+const reviewedReferenceRecipes=[];
+function tutorialCoverage(t){
+ const supported=t.kind==='single'||t.kind==='slow';
+ const recipe=reviewedReferenceRecipes.find(r=>r.videoId===t.id);
+ const alternative=originalAlternatives[t.id];
+ return {status:!supported?'unsupported':recipe?'reviewed':'pending',recipe,alternative};
+}
+if(typeof module!=="undefined")module.exports={tutorials,originalAlternatives,reviewedReferenceRecipes,tutorialCoverage};

@@ -13,3 +13,5 @@
 #7: source playlist displayed 174 entries, including combined and mixed-puzzle demonstrations. Preserve each distinct video and slow variant; no copied content or claimed reconstruction. Original periodic 3D patterns pass sampled rotations; physical fit is unverified.
 
 #9: Use original signed ordered fold plans and sampled overlap checks instead of assuming a final pose implies a physically feasible order. Personal recipe imports support simulator joint numbering and moving-piece numbering; externally defined viewpoint conversions are explicit. No external source recipe data was copied; source equivalence requires independent evidence.
+
+PR #10 extension: maintain a source-status backlog for each reference ID instead of implying a shape title matches a preset. Exact-source status requires independently checked visual evidence and validated ordered moves; tests cover data integrity and simulation, not the visual comparison. Original alternative labels must remain visible.

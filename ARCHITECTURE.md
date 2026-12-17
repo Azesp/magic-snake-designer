@@ -11,3 +11,5 @@ Library categories and name filtering operate locally on all 53 original recipe 
 
 ## Ordered recipes (#9)
 A folding plan is an array of zero-based joint indices and signed quarter-turn deltas in {-2,-1,1,2}. Apply each move modulo four; the same joint can appear multiple times. Sample intermediate poses every 15° and reject imported recipes at the first overlap. Playback applies each signed delta and its inverse when stepping back, rather than inferring motion from a final code. The separate browser-local recipe store contains name, normalized notation and optional tutorial ID; the final pose is derived again on playback. Source attribution does not imply shape equivalence.
+
+Tutorial coverage derives from the public video ID inventory, a separate original-alternative map and the independently reviewed reference recipe list. The UI filters exact status and links an alternative to an existing motion-sampled preset; personal imports do not change reviewed count. The bounded offline reverse-search tool takes an explicit target code and outputs signed turns, with a final forward validation; it does not infer target geometry or guarantee completeness.
