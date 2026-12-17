@@ -3,6 +3,8 @@ Static HTML/CSS, original JavaScript geometry engine and a Canvas 2D projected 3
 
 Named solutions use original generated planar paths of quarter-turn prisms; each recipe stores an explicit permutation of its changed joints. The list is validated against the target code and each intermediate static pose. The guide uses the same ordered list for text, copy and animation, including non-ascending recipes. Imported custom shapes use ascending order and may show stable-pose overlap warnings.
 
-Library categories and name filtering operate locally on all 42 original recipe cards; filters never change the active design or recipe.
+Library categories and name filtering operate locally on all 53 original recipe cards; filters never change the active design or recipe.
 
 #5: 42 cards, including six original volumetric experiments using nonzero quarter twists. Normalize Rodrigues axes to prevent accumulated length drift during fractional angles. The toy pistol recipe has sampled forward collision checks at 15° increments; other compact recipes have stationary checks only. Video links are separate static external anchors with no embedded scripts or copied assets.
+
+#7: tutorials.js is a factual, local metadata list of 174 unique source video IDs; renderTutorials filters and paginates 24 links, no requests until a user follows a link. 11 original periodic 3D geometries have explicit checked orders; no matching to source videos implied.

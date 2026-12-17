@@ -6,3 +6,5 @@ Vikas + ChatGPT interactive (owner-directed, run ID unavailable). Track #1. Veri
 Owner expanded #3 before merge. Same PR #4 receives the 18 additional outlines and local filter controls. Re-review the changed full head; never reuse earlier approval. Verify all 36 shape cards and search in deployed Pages.
 
 #5: review compact geometry normalization, 42 recipe checks, video links and experimental warnings. Verify exact-head CI and independent review before regular merge and main Pages deployment. No claim of matching the linked tutorials; a verified physical folding sequence is still open for the five experiments.
+
+#7: review full catalogue including combined/mixed and slow filters and exact-head CI; merge only after independent review. Post-merge verify main Pages job and 174 entries. Actual source-video folding sequences remain unverified; a captured ordered joint log or demonstrator-provided code is needed to digitize each accurately.

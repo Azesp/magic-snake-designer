@@ -7,7 +7,7 @@ Design and fold a rainbow 72-piece Magic Snake using virtual square-face joints.
 # End goal
 A no-app-login, mobile 3D editor and practical folding guide published through GitHub Pages.
 # Capabilities
-Geometry engine, collision checks, joint editing, saved designs, 42 original shapes, search and category filtering, direct numbered solution lists, folding playback and shape-code import/export.
+Geometry engine, collision checks, joint editing, saved designs, 53 original shapes, search and category filtering, direct numbered solution lists, folding playback and shape-code import/export.
 # Boundaries
 No vendor source reuse without verified rights, no personal data or credentials, no backend or paid services. Do not claim physical or swept-motion validation. Codex must not approve or merge PRs. Preserve central governance gates.
 # Continuation
@@ -16,3 +16,5 @@ Inspect live issue #1, PR heads and CI, verify source, run geometry and editor t
 Read [ARCHITECTURE.md](ARCHITECTURE.md), [DECISIONS.md](DECISIONS.md), [STATUS.md](STATUS.md), [HANDOVER.md](HANDOVER.md), [ROADMAP.md](ROADMAP.md), [docs/pages.md](docs/pages.md) and [governance](https://github.com/Azesp/azesp-governance/blob/main/SKILL.md).
 
 #5 adds compact original designs and externally linked video tutorials; never represent one as the other. Motion sampling is not a continuous or physical certificate.
+
+#7: 53 original presets, 12 sampled-motion recipes, 174 external video references and filtering/pagination. Catalogue entries are not interactive reproductions of the videos.
