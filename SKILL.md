@@ -22,3 +22,5 @@ Read [ARCHITECTURE.md](ARCHITECTURE.md), [DECISIONS.md](DECISIONS.md), [STATUS.m
 #9 partial: use verifyMoves and recipeMoves for signed ordered paths, including repeated joints. 45 original recipes are sampled-motion checked; eight remain previews. A personal reference link is not source match evidence. Continue source sequence acquisition and validation, not another link-only catalogue.
 
 PR #10 extension: 174-entry source-status backlog in tutorials.js, 28 playable original alternatives, zero reviewed source recipes; 54 originals, 46 sampled. Use scripts/plan-fold.cjs only with reliable target code; follow docs/tutorial-solutions.md, preserve reference-match review.
+
+PR #10 continuation: 67 originals, 59 sampled and 40 original alternatives. The exact-reference backlog is unchanged. The new open-coil shapes are not solid models; keep descriptive labels.

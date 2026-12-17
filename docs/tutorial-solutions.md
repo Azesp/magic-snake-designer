@@ -4,8 +4,8 @@ The authoritative inventory is `dist/tutorials.js`; each public video ID is a se
 
 - 174 references; 170 single 72-piece entries, four combined/mixed entries.
 - 0 reviewed source-matched recipes; 170 pending exact matching.
-- 28 references have playable, independently modeled alternatives. An alternative is not a verified tutorial solution.
-- 54 original designs (46 motion-sampled, eight previews); physical fit is not certified.
+- 40 references have playable, independently modeled alternatives. An alternative is not a verified tutorial solution.
+- 67 original designs (59 motion-sampled, eight previews); physical fit is not certified.
 
 ## Contribute a source-matched solution
 
@@ -20,3 +20,7 @@ The two combined-puzzle examples plus combined toy accessories and mixed trophy 
 ## Original three-open-ball construction
 
 A standard 24-wedge mathematical ball motif (see [Speedsolving wiki notation](https://www.speedsolving.com/wiki/index.php/Snake)) inspired three truncated 20-wedge groups, each with a 3×3×3 bounding extent. Two six-wedge bridges connect these groups. Candidate orientations were tested for non-overlapping stable poses, then reverse search found the 59-move path. The mathematical geometry and ordered route are checked in tests; the visual shape is an original alternative, not an observed tutorial reconstruction. No video media or source software was copied.
+
+## Additional original constructions (PR #10 continuation)
+
+Nine independently drawn orthogonal outlines (hammer, frying pan, suitcase, tuning fork, trophy cup, pencil holder, flower pot, twin towers and throne) were converted to 71-joint target codes and checked by the reverse planner. Four volume-bearing open coils were generated using quarter-turn motifs with varied straight-run lengths: three-tier square spiral, open vase, open lantern and open pencil-holder coils. The three-tier spiral has successive 9×9, 5×5 and 3×3 horizontal extents over its first 68 wedges and a four-wedge end; 24 turns are motion sampled. It is an open geometric alternative to the cake video, not a solid cake or a reconstruction. Pencil-holder outline and coil are both in the shape library, with the coil offered as the reference alternative. No source matching is claimed.

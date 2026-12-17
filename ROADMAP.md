@@ -10,3 +10,5 @@
 6. #9 partial: ordered signed notation, repeated turns, source-reference personal recipe save/replay, 45 sampled original paths. Finish the eight preview paths and independently reconstruct and compare each single-snake tutorial recipe using reliable source data. Track combined/mixed shapes separately; no inferred matches from titles.
 
 7. PR #10 extension: per-video coverage and direct guide alternatives for 28 references; 54 originals, 46 sampled. Use bounded planner and contribution procedure for target codes; collect and independently verify 170 exact single-snake references. Four mixed/combined entries need a different model.
+
+8. PR #10 continuation: 13 new independently generated guides, 40 original alternatives. Continue exact source acquisition and the eight unresolved original folding paths; do not mark an outline or open coil as an exact match.

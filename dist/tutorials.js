@@ -873,6 +873,7 @@ const tutorials = [
 ];
 // Reference coverage is deliberately separate from original/model-only alternatives.
 const originalAlternatives={
+ "kHin6zENOJM":"Hammer outline","ige82bcAI90":"Throne outline","LmIWKEscKjc":"Flower pot outline","uhHSyPgenqY":"Twin towers outline","0vyREkpBM68":"Suitcase outline","JD71yvOVFPE":"Frying pan outline","RwMSK-TrGo4":"Open pencil-holder coil","h_1KYttu8ms":"Trophy cup outline","x4Squ8jkzCc":"Tuning fork outline","JRHyUrHK81o":"Three-tier square spiral","UUmyt2g7-tU":"Open vase coil","UdmQzmIcbJ4":"Open lantern coil",
  "oJ5EaNLPwlY":"Three open ball clusters","F6_VjstwhR8":"Three open ball clusters",
  "p1e8iHRP2SU":'Camel outline',"MlWLlzs7aII":'Dog outline',"EGD4RgVqMOg":'Rabbit outline',
  '9v0q0GEIFQM':'Compact toy pistol (gun)',"xTDSaX8d4w8":'Dog outline',"dhCw0L8H7-M":'Pixel heart',
