@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const {model,collisions,presets,zero,pattern,solutionOrder}=require('../dist/geometry.js');
 assert.equal(model(zero()).length,72);
-assert.equal(presets.length,18);
+assert.equal(presets.length,36);assert.equal(new Set(presets.map(p=>p.name)).size,36);assert(presets.some(p=>p.name==='Camel outline'));assert(presets.some(p=>p.name==='Toy pistol (gun) outline'));
 for(const p of presets){
  assert.equal(p.code.length,71);assert(p.code.every(v=>Number.isInteger(v)&&v>=0&&v<=3));
  assert.deepEqual(collisions(model(p.code)),[],p.name);
@@ -14,4 +14,4 @@ const near=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))<1e-8;
 for(let j=1;j<=71;j++){for(let t=0;t<4;t++){const p=model(pattern([[j,t]]));const a=p[j-1],b=p[j]; const shared=a.v.filter(v=>b.v.some(w=>near(v,w)));assert.equal(shared.length,4,'shared square joint '+j+' '+t);assert(near(a.center,model(zero())[j-1].center));}}
 const c=zero();c.splice(0,12,1,3,1,0,3,0,0,3,2,3,1,2);assert(collisions(model(c)).some(p=>p[0]===8&&p[1]===14),'must detect known intersecting prisms');
 assert.deepEqual(collisions(model(zero())),[]);
-console.log('PASS: 72 prisms, 284 joint face alignment cases, 18 preset final and intermediate stable-pose collision checks, positive collision detection');
+console.log('PASS: 72 prisms, 284 joint face alignment cases, 36 preset final and intermediate stable-pose collision checks, positive collision detection');

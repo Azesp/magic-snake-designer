@@ -44,9 +44,11 @@ for(const p of presets){
  const sub=document.createElement('small');const count=p.code.filter(Boolean).length;sub.textContent=p.kind+' · '+count+' turn'+(count===1?'':'s');
  load.append(canvas,title,sub);load.onclick=()=>choosePreset(p);
  const solution=document.createElement('button');solution.className='preset-solution';solution.textContent='Solution';solution.onclick=()=>{choosePreset(p);openGuide(p)};
- card.append(load,solution);$('presets').append(card);tiles.push([canvas,model(p.code),p]);
+ card.append(load,solution);$('presets').append(card);tiles.push([canvas,model(p.code),p,card]);
 }
-function drawTiles(){tiles.forEach(([c,ps,p])=>draw(c,ps,{yaw:p.yaw??Math.PI*3/4,pitch:p.pitch??.65,zoom:.96,focus:false}))}
+function drawTiles(){tiles.forEach(([c,ps,p,card])=>{if(!card.hidden)draw(c,ps,{yaw:p.yaw??Math.PI*3/4,pitch:p.pitch??.65,zoom:.96,focus:false})})}
+function filterShapes(){const q=$('shapeSearch').value.trim().toLowerCase(),category=$('shapeCategory').value||'All';let count=0;for(const [,,p,card] of tiles){const type=p.category??'Starter';const matches=(category==='All'||category===type)&&[p.name,type,p.kind].join(' ').toLowerCase().includes(q);card.hidden=!matches;if(matches)count++}$('shapeResults').textContent=count?count+' of '+tiles.length+' shapes':'No matching shapes. Try another name or category.';drawTiles()}
+$('shapeSearch').oninput=filterShapes;$('shapeCategory').onchange=filterShapes;
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
 function loadSaves(){try{return JSON.parse(localStorage.getItem('snake72-saves')||'[]').filter(x=>x&&valid(x.code)&&typeof x.name==='string')}catch{return []}}
 function valid(c){return Array.isArray(c)&&c.length===71&&c.every(x=>Number.isInteger(x)&&x>=0&&x<=3)}
@@ -72,4 +74,4 @@ $('instructions').onclick=()=>openGuide();
 $('copySteps').onclick=async()=>{const text=[name+' — 72 pieces','Start with the pink end and all joints straight. Right-hand direction along the joint axis.',...steps.map((j,i)=>(i+1)+'. Joint '+(j+1)+': '+instruction(j))].join('\n');try{await navigator.clipboard.writeText(text);$('copySteps').textContent='Copied';setTimeout(()=>$('copySteps').textContent='Copy steps',1800)}catch{$('copySteps').textContent='Copy unavailable — select steps manually'}};
 $('guideFocus').onclick=()=>{guideCam.focus=!guideCam.focus;guideCam.zoom=1;$('guideFocus').textContent=guideCam.focus?'Fit entire shape':'Focus joint';gDraw()};$('guideNext').onclick=()=>{stopPlay();go(step+1)};$('guidePrev').onclick=()=>{stopPlay();go(step-1)};$('guidePlay').onclick=()=>{if(playing){stopPlay();return}if(step===steps.length){step=0;gParts=model(zero())}playing=true;guideUpdate();if(!busy)go(step+1)};$('guideStart').onclick=()=>{gAnim();stopPlay();busy=false;step=0;gParts=model(zero());guideUpdate()};$('closeGuide').onclick=()=>$('guide').close();$('guide').onclose=()=>{gAnim();clearTimeout(playTimer);playing=false;busy=false};gestures($('guideCanvas'),guideCam,gDraw);
 try{const draft=JSON.parse(localStorage.getItem('snake72-draft'));if(draft&&valid(draft.code)){code=draft.code;name=typeof draft.name==='string'?draft.name:name}}catch{}
-renderSaves();update();new ResizeObserver(()=>{redraw();drawTiles();if($('guide').open)gDraw()}).observe($('scene'));drawTiles();
+renderSaves();update();new ResizeObserver(()=>{redraw();drawTiles();if($('guide').open)gDraw()}).observe($('scene'));filterShapes();
