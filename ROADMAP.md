@@ -1,3 +1,4 @@
 # Roadmap
-End goal: Mobile-friendly 72-piece Magic Snake 3D designer and folding guide
-Follow applicable [central milestones](https://github.com/Azesp/azesp-governance/blob/main/MILESTONES.md).
+1. Initial 72-piece editor, guides, local save/import and six validated geometric presets (#1).
+2. Reviewed main Pages deployment, real iPhone/mobile browser validation and match physical first joint orientation.
+3. Optional additional shape library and collision-free fold planning, based on validated physical geometry. No unapproved external data, dependencies or paid infrastructure.
