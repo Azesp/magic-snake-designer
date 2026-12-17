@@ -4,3 +4,5 @@ Vikas + ChatGPT interactive (owner-directed, run ID unavailable). Track #1. Veri
 #3 solution library follow-up: main #2 deployed successfully (run 49986121493), user confirms using site. Validate latest #3 PR exact-head CI, independent review and regular merge, then verify main deployment and updated 18-card library. Each card has direct Solution; guide includes numbered text steps, Copy steps and animation. Custom shapes warn on static overlaps; motion path and physical toy verification remain open.
 
 Owner expanded #3 before merge. Same PR #4 receives the 18 additional outlines and local filter controls. Re-review the changed full head; never reuse earlier approval. Verify all 36 shape cards and search in deployed Pages.
+
+#5: review compact geometry normalization, 42 recipe checks, video links and experimental warnings. Verify exact-head CI and independent review before regular merge and main Pages deployment. No claim of matching the linked tutorials; a verified physical folding sequence is still open for the five experiments.
