@@ -6,3 +6,5 @@
 4. #5 compact approximations, distinct attributed video tutorial directory and motion sampling for one original recipe. Further physical verification and validated fold planning remain open.
 
 5. #7 completes observed playlist catalogue and adds 11 original 3D geometric patterns with sampled-motion checks. Next: obtain exact tutorial fold sequences with demonstrator evidence; do not represent approximations as those solutions.
+
+6. #9 partial: ordered signed notation, repeated turns, source-reference personal recipe save/replay, 45 sampled original paths. Finish the eight preview paths and independently reconstruct and compare each single-snake tutorial recipe using reliable source data. Track combined/mixed shapes separately; no inferred matches from titles.

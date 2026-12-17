@@ -29,3 +29,15 @@ The library links to the complete observed playlist of 174 entries and the owner
 
 ## Complete tutorial catalogue and original 3D geometry (#7)
 174 public playlist entries (170 single 72-piece entries including five slow editions, three combined and one mixed showcase) as observed 2026-12-17. Search, filter and browse 24 at a time. The external recipes have not been reconstructed. Eleven additional original 3D geometry patterns have forward motion checked at 15° intervals; 53 total simulator shapes, 12 sampled-motion recipes, five compact experimental previews.
+
+## Ordered folding recipes (#9)
+Under Video tutorial library, select **Import folding sequence**. Enter a name and optional single-snake video reference, choose joint (1–71) or moving-piece (2–72) numbering, then enter ordered signed turns, e.g. `1+ 8- 14+2 8+ 21-2`. Tokens are separated by whitespace, commas or semicolons. The simulator's right-hand direction convention may differ from other sources. `+`/`-` represent quarter turns, `+2`/`-2` half turns, and `x` a positive half turn. The example demonstrates syntax only, not a specific source shape. Validation rejects the first sampled collision; successful recipes animate from straight, preserve repeated joints, and are saved locally with their source reference. Copy notation to transfer to another device.
+
+45 of the 53 original designs now pass 15° motion sampling, including revised orders for the camel, rabbit, truck, crown and butterfly outlines. Eight remain stable-pose previews. The five compact experiments still need improved routes. These are not verified as any of the 174 video tutorials; 170 entries apply to a single 72-piece puzzle, four are combined/mixed. Source matching requires reliable ordered moves and comparison to the target, separately from collision checking.
+
+## Reference notation
+- [Øistein Holen's extra-long snake patterns](https://www.oisteinholen.no/rubik/snake_patterns_for_extra_long_Rubiks_snakes.html) includes 72-piece pattern illustrations; no full machine-readable catalogue matching the video playlist was established.
+- [Thomas Wolter's notation](https://thomas-wolter.de/rubik_notation_en.html) uses a different pair/side representation, primarily for 24-piece snakes; translate joint numbering and direction convention before importing.
+- [Speedsolving Wiki: Snake](https://www.speedsolving.com/wiki/index.php/Snake) describes moving-piece numbering; confirm direction against the simulator before importing.
+
+No external code, illustration, or full recipe collection was reused. Do not label a personal reference-linked recipe as a verified match to the tutorial. Physical fit and continuous motion remain unverified.

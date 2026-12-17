@@ -87,5 +87,45 @@ const presets=[
  {name:"Three-dimensional wave",kind:"Intermediate",code:pattern([[12,1],[20,1],[28,3],[36,3],[44,1],[52,1],[60,3]])},
  {name:"Staircase",kind:"Intermediate",code:pattern([[10,1],[18,3],[26,1],[34,3],[42,1],[50,3],[58,1],[66,3]])}
 ];
+// Independently checked original recipes; not matched to playlist videos.
+const sampledNames=new Set(["Quarter-turn zigzag", "Folded ribbon lattice", "Interleaved staircase", "Twisted column", "Layered helical column", "Offset wave", "Square spring", "Diagonal folded column", "Open 3D wave", "Raised zigzag", "Triangular twist ladder", "Compact toy pistol (gun)", "Toy pistol (gun) outline", "Giraffe outline", "Dog outline", "Duck outline", "Turtle outline", "Car outline", "Rocket outline", "Sailboat outline", "Robot outline", "Tree outline", "Square frame", "Rectangle frame", "Pixel heart", "Fish outline", "House outline", "Arrow outline", "Letter U", "Letter L", "Letter S", "Square spiral", "Lightning bolt", "Key outline", "Straight snake", "Single elbow", "Twisted ribbon", "Zigzag", "Three-dimensional wave", "Staircase", "Camel outline", "Rabbit outline", "Truck outline", "Crown outline", "Butterfly outline"]);
+const revisedMoves={"Camel outline":[[21,-2],[66,-2],[52,-2],[68,-2],[25,-2],[35,-2],[33,-2],[30,-2],[3,-2],[54,-2],[45,-2],[59,-2],[49,-2],[41,-2],[7,-2],[14,-2],[18,-2],[63,-2],[9,-2]],"Rabbit outline":[[46,-2],[51,-2],[53,-2],[16,-2],[22,-2],[66,-2],[57,-2],[25,-2],[7,-2],[13,-2],[33,-2],[42,-2],[62,-2],[36,-2],[5,-2]],"Truck outline":[[47,-2],[24,-2],[68,-2],[61,-2],[63,-2],[11,-2],[50,-2],[45,-2],[54,-2],[43,-2],[30,-2],[34,-2]],"Crown outline":[[19,-2],[16,-2],[46,-2],[43,-2],[39,-2],[25,-2],[12,-2],[36,-2],[9,-2],[30,-2],[55,-2]],"Butterfly outline":[[21,-2],[61,-2],[39,-2],[41,-2],[32,-2],[57,-2],[68,-2],[50,-2],[7,-2],[12,-2],[54,-2],[25,-2],[47,-2],[18,-2],[64,-2]]};
+for(const p of presets){if(sampledNames.has(p.name)){p.motionSampled=true;p.kind="Motion sampled";}if(revisedMoves[p.name])p.moves=revisedMoves[p.name];}
 function solutionOrder(code){const match=presets.find(p=>p.code.every((v,i)=>v===code[i]));return match?.order?.slice()??code.flatMap((v,i)=>v?[i]:[])}
-if(typeof module!=='undefined')module.exports={model,collisions,presets,zero,pattern,overlap,solutionOrder};
+// Signed, zero-based quarter turns allow repeated joints and temporary detours.
+const mod4=v=>((v%4)+4)%4;
+function recipeMoves(code){
+ const p=presets.find(p=>p.code.every((v,i)=>v===code[i]));
+ return p?.moves?.map(m=>m.slice())??solutionOrder(code).map(j=>[j,code[j]===3?-1:code[j]]);
+}
+function applyMove(code,move){
+ const [j,d]=move;if(!Number.isInteger(j)||j<0||j>=71||![-2,-1,1,2].includes(d))throw Error('Invalid signed joint turn');
+ const next=code.slice();next[j]=mod4(next[j]+d);return next;
+}
+function verifyMoves(moves){
+ if(!Array.isArray(moves)||moves.length>300)throw Error('Use at most 300 ordered turns');
+ let state=zero();
+ for(let n=0;n<moves.length;n++){
+  const [j,d]=moves[n],next=applyMove(state,moves[n]);
+  const samples=6*Math.abs(d);
+  for(let i=1;i<=samples;i++){const pose=state.slice();pose[j]+=d*i/samples;const cl=collisions(model(pose));if(cl.length)return {ok:false,step:n+1,joint:j+1,angle:d*i/samples*90,pairs:cl};}
+  state=next;
+ }
+ return {ok:true,code:state};
+}
+// Joint notation: 1..71, or piece notation: 2..72 (moving piece).
+// Directions use this simulator's right-hand convention, not an assumed wiki viewpoint.
+function parseRecipe(text,numbering='joint'){
+ if(!['joint','piece'].includes(numbering))throw Error('Unknown numbering convention');
+ const tokens=text.trim().split(/[ ,;\s]+/).filter(Boolean);
+ if(!tokens.length||tokens.length>300)throw Error('Enter 1 to 300 turns');
+ return tokens.map((token,i)=>{
+  const m=/^(\d{1,2})(\+2|-2|\+|-|x)$/i.exec(token);
+  if(!m)throw Error('Invalid turn '+(i+1)+': '+token);
+  const j=Number(m[1])-(numbering==='piece'?2:1);
+  if(j<0||j>=71)throw Error('Number out of range at turn '+(i+1));
+  return [j,{'+':1,'-':-1,'+2':2,'-2':-2,x:2}[m[2].toLowerCase()]];
+ });
+}
+function formatRecipe(moves){return moves.map(([j,d])=>(j+1)+({'1':'+','-1':'-','2':'+2','-2':'-2'}[d])).join(' ')}
+if(typeof module!=='undefined')module.exports={model,collisions,presets,zero,pattern,overlap,solutionOrder,recipeMoves,applyMove,verifyMoves,parseRecipe,formatRecipe};

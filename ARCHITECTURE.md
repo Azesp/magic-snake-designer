@@ -8,3 +8,6 @@ Library categories and name filtering operate locally on all 53 original recipe 
 #5: 42 cards, including six original volumetric experiments using nonzero quarter twists. Normalize Rodrigues axes to prevent accumulated length drift during fractional angles. The toy pistol recipe has sampled forward collision checks at 15° increments; other compact recipes have stationary checks only. Video links are separate static external anchors with no embedded scripts or copied assets.
 
 #7: tutorials.js is a factual, local metadata list of 174 unique source video IDs; renderTutorials filters and paginates 24 links, no requests until a user follows a link. 11 original periodic 3D geometries have explicit checked orders; no matching to source videos implied.
+
+## Ordered recipes (#9)
+A folding plan is an array of zero-based joint indices and signed quarter-turn deltas in {-2,-1,1,2}. Apply each move modulo four; the same joint can appear multiple times. Sample intermediate poses every 15° and reject imported recipes at the first overlap. Playback applies each signed delta and its inverse when stepping back, rather than inferring motion from a final code. The separate browser-local recipe store contains name, normalized notation and optional tutorial ID; the final pose is derived again on playback. Source attribution does not imply shape equivalence.

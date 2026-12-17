@@ -11,3 +11,5 @@
 #5: owner supplied Snake Lord channel/playlist. Link to original video sources without extracting or copying their shape codes, video, thumbnails or instructions. Keep original compact approximations explicitly separate, and distinguish sampled motion from stationary checks.
 
 #7: source playlist displayed 174 entries, including combined and mixed-puzzle demonstrations. Preserve each distinct video and slow variant; no copied content or claimed reconstruction. Original periodic 3D patterns pass sampled rotations; physical fit is unverified.
+
+#9: Use original signed ordered fold plans and sampled overlap checks instead of assuming a final pose implies a physically feasible order. Personal recipe imports support simulator joint numbering and moving-piece numbering; externally defined viewpoint conversions are explicit. No external source recipe data was copied; source equivalence requires independent evidence.
