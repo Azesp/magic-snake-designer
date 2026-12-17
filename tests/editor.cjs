@@ -1,0 +1,48 @@
+/* Deterministic DOM/canvas test double: verifies the real event handlers, not browser layout. */
+const assert=require('node:assert/strict');
+const vm=require('node:vm');
+const fs=require('node:fs');
+const html=fs.readFileSync('dist/index.html','utf8');
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(ids.length,new Set(ids).size);
+let frames=new Map(),seq=0,now=0;
+const ctx=new Proxy({}, {get:(o,k)=>o[k]??(()=>{}),set:(o,k,v)=>(o[k]=v,true)});
+class El{
+ constructor(){this.children=[];this.style={};this.dataset={};this.value='';this.textContent='';this.open=false;this.classes=new Set();this.classList={add:c=>this.classes.add(c),remove:c=>this.classes.delete(c),toggle:(c,v)=>v===undefined?(this.classes.has(c)?this.classes.delete(c):this.classes.add(c)):v?this.classes.add(c):this.classes.delete(c)}}
+ append(...nodes){this.children.push(...nodes)}
+ replaceChildren(...nodes){this.children=nodes}
+ getBoundingClientRect(){return {width:390,height:340,left:0,top:0}}
+ getContext(){return ctx}
+ showModal(){this.open=true}
+ close(){this.open=false;this.onclose?.()}
+ setPointerCapture(){}
+ select(){}
+}
+const els=Object.fromEntries(ids.map(id=>[id,new El()]));
+els.speed.value='250';
+const buttons=Array.from({length:4},(_,i)=>{const el=new El();el.dataset.pos=String(i);return el});
+const storage=new Map();
+const sandbox={document:{getElementById:id=>els[id],querySelectorAll:()=>buttons,createElement:()=>new El()},devicePixelRatio:1,
+ localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},navigator:{clipboard:{writeText:async()=>{}}},confirm:()=>true,
+ requestAnimationFrame:fn=>{const id=++seq;frames.set(id,fn);return id},cancelAnimationFrame:id=>frames.delete(id),performance:{now:()=>now},setTimeout:()=>0,clearTimeout:()=>{},ResizeObserver:class{observe(){}},console};
+vm.createContext(sandbox);
+for(const p of ['dist/geometry.js','dist/app.js'])vm.runInContext(fs.readFileSync(p,'utf8'),sandbox,{filename:p});
+const tick=(ms)=>{now+=ms;const next=[...frames.values()];frames.clear();next.forEach(fn=>fn(now))};
+const code=()=>els.code.value;
+const submit={preventDefault(){}};
+assert.equal(code(),'0'.repeat(71));assert.equal(els.jointGrid.children.length,71);assert.equal(els.presets.children.length,6);
+els.next.onclick();assert.equal(els.jointTitle.textContent,'Joint 2');
+els.right.onclick();tick(100);assert.equal(code()[1],'1');
+els.undo.onclick();tick(500);assert.equal(code(),'0'.repeat(71));assert.equal(frames.size,0,'undo cancels active animation');
+els.redo.onclick();assert.equal(code()[1],'1');els.left.onclick();tick(500);assert.equal(code()[1],'0');
+els.presets.children[2].onclick();const preset=code();assert.notEqual(preset,'0'.repeat(71));
+els.saveTop.onclick();els.saveName.value='My design';els.saveForm.onsubmit(submit);assert.equal(JSON.parse(storage.get('snake72-saves'))[0].name,'My design');
+els.reset.onclick();assert.equal(code(),'0'.repeat(71));els.savedList.children[0].children[0].onclick();assert.equal(code(),preset);
+els.importBtn.onclick();els.importCode.value='123';els.importForm.onsubmit(submit);assert.match(els.importError.textContent,/71 digits/);assert.equal(code(),preset);
+els.importCode.value='131030032312'+'0'.repeat(59);els.importForm.onsubmit(submit);assert.match(els.status.textContent,/overlapping/);
+els.reset.onclick();els.next.onclick();els.right.onclick();tick(500);
+els.instructions.onclick();assert.equal(els.guide.open,true);els.guideNext.onclick();tick(500);assert.match(els.guideText.textContent,/Shape complete/);assert.equal(els.guideNext.disabled,true);
+els.guidePrev.onclick();tick(500);assert.match(els.guideText.textContent,/Start with all/);
+els.guideNext.onclick();tick(100);els.closeGuide.onclick();tick(500);assert.equal(frames.size,0,'closing guide cancels animation');
+els.reset.onclick();assert.equal(code(),'0'.repeat(71));
+console.log('PASS: editor joint controls, undo/redo, animation cancellation, presets, save/load, invalid import, collisions and guide flow');

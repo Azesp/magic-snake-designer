@@ -1,16 +1,16 @@
 ---
 name: azesp-magic-snake-designer
-description: Continue project work from verified evidence.
+description: Continue the standalone browser-based 72-piece puzzle designer.
 ---
 # Purpose
-Mobile-friendly 72-piece Magic Snake 3D designer and folding guide
+Design and fold a rainbow 72-piece Magic Snake using virtual square-face joints.
 # End goal
-Deliver the approved product scope.
+A no-app-login, mobile 3D editor and practical folding guide published through GitHub Pages.
 # Capabilities
-Planned scope: Mobile-friendly 72-piece Magic Snake 3D designer and folding guide
+Geometry engine, collision checks, joint editing, saved designs, six geometric patterns, folding playback and shape-code import/export.
 # Boundaries
-No implementation before applicable approval; no secrets or unapproved production changes. Codex must not approve or merge PRs.
+No vendor source reuse without verified rights, no personal data or credentials, no backend or paid services. Do not claim physical or swept-motion validation. Codex must not approve or merge PRs. Preserve central governance gates.
 # Continuation
-Inspect live issues, PRs and exact-head CI; update status and handover.
+Inspect live issue #1, PR heads and CI, verify source, run geometry and editor tests; update status and handover. No release before independent review.
 # Discovery
-Read [ARCHITECTURE.md](ARCHITECTURE.md), [DECISIONS.md](DECISIONS.md), [STATUS.md](STATUS.md), [HANDOVER.md](HANDOVER.md), [ROADMAP.md](ROADMAP.md) and [governance](https://github.com/Azesp/azesp-governance/blob/main/SKILL.md).
+Read [ARCHITECTURE.md](ARCHITECTURE.md), [DECISIONS.md](DECISIONS.md), [STATUS.md](STATUS.md), [HANDOVER.md](HANDOVER.md), [ROADMAP.md](ROADMAP.md), [docs/pages.md](docs/pages.md) and [governance](https://github.com/Azesp/azesp-governance/blob/main/SKILL.md).
