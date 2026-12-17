@@ -27,7 +27,23 @@ function overlap(a,b){
 function collisions(parts){let pairs=[];for(let i=0;i<parts.length;i++)for(let j=i+2;j<parts.length;j++)if(overlap(parts[i],parts[j]))pairs.push([i+1,j+1]);return pairs;}
 const zero=()=>Array(71).fill(0);
 function pattern(entries){const c=zero();for(const [j,t] of entries)c[j-1]=t;return c}
+// Original planar outline recipes: indices are one-based connector numbers.
+// Order is intentionally not always ascending: the stable intermediate poses were checked.
+const outline=(name,joints,order,quarter=0)=>({name,kind:joints.length>7?'Advanced':'Beginner',code:pattern(joints.map(j=>[j,2])),order:order.map(j=>j-1),yaw:Math.PI*3/4+quarter*Math.PI/2,pitch:0});
 const presets=[
+ outline("Square frame",[18, 37, 56],[18, 56, 37],0),
+ outline("Rectangle frame",[26, 37, 62],[26, 62, 37],0),
+ outline("Pixel heart",[3, 7, 12, 21, 25, 29, 31, 35, 38, 42, 46, 50, 52, 61, 66, 70],[3, 70, 7, 66, 12, 61, 21, 52, 25, 50, 29, 46, 31, 42, 35, 38],0),
+ outline("Fish outline",[9, 14, 18, 28, 30, 34, 39, 45, 47, 55, 61, 66],[9, 66, 14, 61, 18, 55, 28, 47, 30, 45, 34, 39],1),
+ outline("House outline",[19, 30, 34, 36, 40, 44, 49, 51, 55, 59, 63],[19, 63, 30, 59, 34, 55, 36, 51, 40, 49, 44],0),
+ outline("Arrow outline",[12, 20, 27, 31, 33, 40, 44, 46, 55, 59],[12, 59, 20, 55, 27, 46, 31, 44, 33, 40],0),
+ outline("Letter U",[25, 46],[25, 46],1),
+ outline("Letter L",[47],[47],1),
+ outline("Letter S",[17, 28, 44, 55],[17, 55, 28, 44],2),
+ outline("Square spiral",[15, 26, 39, 48, 59, 66],[15, 66, 26, 59, 48, 39],0),
+ outline("Lightning bolt",[12, 24, 32, 41, 56, 66],[12, 66, 24, 56, 32, 41],0),
+ outline("Key outline",[9, 20, 29, 39, 55, 60, 65, 67],[9, 67, 20, 65, 39, 60, 29, 55],0),
+
  {name:"Straight snake",kind:"Starter",code:zero()},
  {name:"Single elbow",kind:"Beginner",code:pattern([[36,2]])},
  {name:"Twisted ribbon",kind:"Beginner",code:pattern([[12,1],[24,3],[36,1],[48,3],[60,1]])},
@@ -35,4 +51,5 @@ const presets=[
  {name:"Three-dimensional wave",kind:"Intermediate",code:pattern([[12,1],[20,1],[28,3],[36,3],[44,1],[52,1],[60,3]])},
  {name:"Staircase",kind:"Intermediate",code:pattern([[10,1],[18,3],[26,1],[34,3],[42,1],[50,3],[58,1],[66,3]])}
 ];
-if(typeof module!=='undefined')module.exports={model,collisions,presets,zero,pattern,overlap};
+function solutionOrder(code){const match=presets.find(p=>p.code.every((v,i)=>v===code[i]));return match?.order?.slice()??code.flatMap((v,i)=>v?[i]:[])}
+if(typeof module!=='undefined')module.exports={model,collisions,presets,zero,pattern,overlap,solutionOrder};

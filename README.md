@@ -5,7 +5,7 @@ A browser-local, mobile-friendly 3D designer and folding guide for the 72-piece 
 Open `dist/index.html` in a modern browser or serve `dist/` as static files. For persistent storage and clipboard support, use HTTPS (GitHub Pages).
 - Select a numbered joint; rotate it by 0°, 90°, 180° or 270°.
 - Orbit, zoom, or focus the selected joint. Save designs on this device, or copy a 71-digit code.
-- Open Folding guide for step-by-step animation.
+- Tap **Shapes & solutions** in the header. Select a shape card to load it, or tap its **Solution** button for the numbered folding recipe, animated playback and Copy steps. Each preset uses all 72 pieces.
 
 ## Validate
 ```sh
@@ -20,6 +20,6 @@ The editor test is a deterministic DOM/canvas test double, not real-browser or p
 Owner enables **Settings → Pages → Source: GitHub Actions**. Merge only after exact-head checks and independent review. The main-only Pages job uploads `dist/` after tests; if the initial deployment is blocked by Settings, enable the source, then run the workflow manually on main. See [deployment and suitability evidence](docs/pages.md).
 
 ## Limits
-The geometric model assumes equal square connecting faces of right-isosceles triangular prisms. Verify the first twist against your physical toy. Collision detection identifies overlapping final poses, not every continuous folding path. The six included presets are geometric patterns, not a comprehensive animal/vehicle catalogue.
+The geometric model assumes equal square connecting faces of right-isosceles triangular prisms. Verify the first twist against your physical toy. Collision detection identifies overlapping final poses, not every continuous folding path. The 18 included shapes comprise 12 original planar outlines and six starter patterns. Their recipe orders pass final and all listed stable-pose collision checks. They are not a comprehensive animal/vehicle catalogue or physically certified folding paths.
 
 [Architecture](ARCHITECTURE.md) · [Decisions](DECISIONS.md) · [Roadmap](ROADMAP.md)

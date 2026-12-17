@@ -30,12 +30,12 @@ for(const p of ['dist/geometry.js','dist/app.js'])vm.runInContext(fs.readFileSyn
 const tick=(ms)=>{now+=ms;const next=[...frames.values()];frames.clear();next.forEach(fn=>fn(now))};
 const code=()=>els.code.value;
 const submit={preventDefault(){}};
-assert.equal(code(),'0'.repeat(71));assert.equal(els.jointGrid.children.length,71);assert.equal(els.presets.children.length,6);
+assert.equal(code(),'0'.repeat(71));assert.equal(els.jointGrid.children.length,71);assert.equal(els.presets.children.length,18);
 els.next.onclick();assert.equal(els.jointTitle.textContent,'Joint 2');
 els.right.onclick();tick(100);assert.equal(code()[1],'1');
 els.undo.onclick();tick(500);assert.equal(code(),'0'.repeat(71));assert.equal(frames.size,0,'undo cancels active animation');
 els.redo.onclick();assert.equal(code()[1],'1');els.left.onclick();tick(500);assert.equal(code()[1],'0');
-els.presets.children[2].onclick();const preset=code();assert.notEqual(preset,'0'.repeat(71));
+els.presets.children[2].children[1].onclick();assert.equal(els.guide.open,true);assert.match(els.guideName.textContent,/Pixel heart/);assert.equal(els.recipeList.children.length,16);assert.match(els.recipeList.children[0].textContent,/Joint 3:/);assert.match(els.recipeList.children[1].textContent,/Joint 70:/);assert.match(els.recipeStatus.textContent,/overlap-free/);els.guideNext.onclick();tick(500);assert.match(els.guideText.textContent,/Joint 3:/);els.guideNext.onclick();tick(500);assert.match(els.guideText.textContent,/Joint 70:/);els.closeGuide.onclick();const preset=code();assert.notEqual(preset,'0'.repeat(71));
 els.saveTop.onclick();els.saveName.value='My design';els.saveForm.onsubmit(submit);assert.equal(JSON.parse(storage.get('snake72-saves'))[0].name,'My design');
 els.reset.onclick();assert.equal(code(),'0'.repeat(71));els.savedList.children[0].children[0].onclick();assert.equal(code(),preset);
 els.importBtn.onclick();els.importCode.value='123';els.importForm.onsubmit(submit);assert.match(els.importError.textContent,/71 digits/);assert.equal(code(),preset);
@@ -45,4 +45,4 @@ els.instructions.onclick();assert.equal(els.guide.open,true);els.guideNext.oncli
 els.guidePrev.onclick();tick(500);assert.match(els.guideText.textContent,/Start with all/);
 els.guideNext.onclick();tick(100);els.closeGuide.onclick();tick(500);assert.equal(frames.size,0,'closing guide cancels animation');
 els.reset.onclick();assert.equal(code(),'0'.repeat(71));
-console.log('PASS: editor joint controls, undo/redo, animation cancellation, presets, save/load, invalid import, collisions and guide flow');
+console.log('PASS: editor joint controls, undo/redo, animation cancellation, direct ordered solutions, presets, save/load, invalid import, collisions and guide flow');

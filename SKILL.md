@@ -7,7 +7,7 @@ Design and fold a rainbow 72-piece Magic Snake using virtual square-face joints.
 # End goal
 A no-app-login, mobile 3D editor and practical folding guide published through GitHub Pages.
 # Capabilities
-Geometry engine, collision checks, joint editing, saved designs, six geometric patterns, folding playback and shape-code import/export.
+Geometry engine, collision checks, joint editing, saved designs, 18 original shapes, direct numbered solution lists, folding playback and shape-code import/export.
 # Boundaries
 No vendor source reuse without verified rights, no personal data or credentials, no backend or paid services. Do not claim physical or swept-motion validation. Codex must not approve or merge PRs. Preserve central governance gates.
 # Continuation
