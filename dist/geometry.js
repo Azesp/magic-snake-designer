@@ -32,6 +32,21 @@ function pattern(entries){const c=zero();for(const [j,t] of entries)c[j-1]=t;ret
 const outline=(name,joints,order,quarter=0,category='Geometry')=>({name,category,kind:joints.length>7?'Advanced':'Beginner',code:pattern(joints.map(j=>[j,2])),order:order.map(j=>j-1),yaw:Math.PI*3/4+quarter*Math.PI/2,pitch:0});
 // Original volumetric designs; sampled motion is separate from stable pose validity.
 const presets=[
+ // Additional independently designed outlines and open three-dimensional coils.
+ {"name":"Flower pot outline","code":[0,0,0,0,0,0,0,0,0,0,2,0,0,0,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,2,0,2,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0],"moves":[[57,-2],[45,-2],[43,-2],[38,-2],[17,-2],[14,-2],[10,-2]],"category":"Objects","kind":"Motion sampled","motionSampled":true,"yaw":0.7853981633974483,"pitch":0,"order":[57,45,43,38,17,14,10]},
+ {"name":"Frying pan outline","code":[0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0],"moves":[[59,-2],[53,-2],[42,-2],[16,-2],[10,-2],[27,-2]],"category":"Objects","kind":"Motion sampled","motionSampled":true,"yaw":0.7853981633974483,"pitch":0,"order":[59,53,42,16,10,27]},
+ {"name":"Hammer outline","code":[0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"moves":[[55,-2],[49,-2],[42,-2],[20,-2],[12,-2],[25,-2]],"category":"Objects","kind":"Motion sampled","motionSampled":true,"yaw":0.7853981633974483,"pitch":0,"order":[55,49,42,20,12,25]},
+ {"name":"Pencil holder outline","code":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"moves":[[51,-2],[36,-2],[15,-2]],"category":"Objects","kind":"Motion sampled","motionSampled":true,"yaw":0.7853981633974483,"pitch":0,"order":[51,36,15]},
+ {"name":"Suitcase outline","code":[0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,2,0,0,0,2,0,0,0,0,0,0,2,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"moves":[[51,-2],[40,-2],[32,-2],[21,-2],[17,-2],[28,-2],[11,-2]],"category":"Objects","kind":"Motion sampled","motionSampled":true,"yaw":0.7853981633974483,"pitch":0,"order":[51,40,32,21,17,28,11]},
+ {"name":"Throne outline","code":[0,0,0,0,0,0,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,2,0,0,0,0,2,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0],"moves":[[63,-2],[55,-2],[51,-2],[46,-2],[36,-2],[30,-2],[10,-2],[6,-2],[23,-2]],"category":"Objects","kind":"Motion sampled","motionSampled":true,"yaw":0.7853981633974483,"pitch":0,"order":[63,55,51,46,36,30,10,6,23]},
+ {"name":"Trophy cup outline","code":[0,2,0,0,0,2,0,0,2,0,2,0,0,0,0,0,2,0,0,0,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,2,0,0,0,2,0,0,0,0,0,2,0,2,0,0,2,0,0,0,2,0,0,2,0,0,0,0,0,0,0],"moves":[[63,-2],[60,-2],[56,-2],[53,-2],[51,-2],[45,-2],[41,-2],[38,-2],[20,-2],[16,-2],[23,-2],[5,-2],[8,-2],[10,-2],[1,-2]],"category":"Objects","kind":"Motion sampled","motionSampled":true,"yaw":0.7853981633974483,"pitch":0,"order":[63,60,56,53,51,45,41,38,20,16,23,5,8,10,1]},
+ {"name":"Tuning fork outline","code":[0,0,0,0,0,0,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0,2,0,0,2,0,0,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,2,0,0,2,0,0,0,0,0,0,0,0,0,0,2,0,0,0,2,0,0,0,0,0,0,0,0,0],"moves":[[61,-2],[57,-2],[46,-2],[37,-2],[43,-2],[32,-2],[24,-2],[10,-2],[6,-2],[21,-2]],"category":"Objects","kind":"Motion sampled","motionSampled":true,"yaw":0.7853981633974483,"pitch":0,"order":[61,57,46,37,43,32,24,10,6,21]},
+ {"name":"Twin towers outline","code":[0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"moves":[[54,-2],[51,-2],[35,-2],[32,-2],[18,-2],[13,-2]],"category":"Objects","kind":"Motion sampled","motionSampled":true,"yaw":0.7853981633974483,"pitch":0,"order":[54,51,35,32,18,13]},
+ {"name":"Open lantern coil","code":[3,0,3,3,0,3,3,0,3,3,0,3,0,0,0,0,0,0,3,0,3,0,0,0,0,0,0,3,0,3,0,0,0,0,0,0,3,0,3,0,0,0,0,0,0,3,0,3,0,0,3,0,3,0,0,3,0,3,0,0,3,0,3,0,0,3,0,3,0,0,0],"moves":[[67,-1],[65,-1],[62,-1],[60,-1],[57,-1],[55,-1],[52,-1],[50,-1],[47,-1],[45,-1],[38,-1],[36,-1],[29,-1],[27,-1],[20,-1],[18,-1],[11,-1],[9,-1],[8,-1],[6,-1],[5,-1],[3,-1],[2,-1],[0,-1]],"category":"3D geometry","kind":"Motion sampled","motionSampled":true,"yaw":0.7,"pitch":0.5,"order":[67,65,62,60,57,55,52,50,47,45,38,36,29,27,20,18,11,9,8,6,5,3,2,0]},
+ {"name":"Open pencil-holder coil","code":[0,0,0,0,3,0,3,0,0,0,0,3,0,3,0,0,0,0,3,0,3,0,0,0,0,3,0,3,0,0,0,0,3,0,3,0,0,0,0,3,0,3,0,0,0,0,3,0,3,0,0,0,0,3,0,3,0,0,0,0,3,0,3,0,0,0,0,3,0,3,0],"moves":[[69,-1],[67,-1],[62,-1],[60,-1],[55,-1],[53,-1],[48,-1],[46,-1],[41,-1],[39,-1],[34,-1],[32,-1],[27,-1],[25,-1],[20,-1],[18,-1],[13,-1],[11,-1],[6,-1],[4,-1]],"category":"3D geometry","kind":"Motion sampled","motionSampled":true,"yaw":0.7,"pitch":0.5,"order":[69,67,62,60,55,53,48,46,41,39,34,32,27,25,20,18,13,11,6,4]},
+ {"name":"Open vase coil","code":[0,0,3,0,3,0,0,3,0,3,0,0,3,0,3,0,0,3,0,3,0,0,0,0,0,0,3,0,3,0,0,0,0,0,0,3,0,3,0,0,0,0,0,0,3,0,3,0,0,0,0,0,0,3,0,3,3,0,3,3,0,3,3,0,3,3,0,3,0,0,0],"moves":[[67,-1],[65,-1],[64,-1],[62,-1],[61,-1],[59,-1],[58,-1],[56,-1],[55,-1],[53,-1],[46,-1],[44,-1],[37,-1],[35,-1],[28,-1],[26,-1],[19,-1],[17,-1],[14,-1],[12,-1],[9,-1],[7,-1],[4,-1],[2,-1]],"category":"3D geometry","kind":"Motion sampled","motionSampled":true,"yaw":0.7,"pitch":0.5,"order":[67,65,64,62,61,59,58,56,55,53,46,44,37,35,28,26,19,17,14,12,9,7,4,2]},
+ {"code":[0,0,0,0,0,0,3,0,3,0,0,0,0,0,0,3,0,3,0,0,0,0,0,0,3,0,3,0,0,0,0,0,0,3,0,3,0,0,3,0,3,0,0,3,0,3,0,0,3,0,3,0,0,3,0,3,3,0,3,3,0,3,3,0,3,3,0,3,0,0,0],"moves":[[67,-1],[65,-1],[64,-1],[62,-1],[61,-1],[59,-1],[58,-1],[56,-1],[55,-1],[53,-1],[50,-1],[48,-1],[45,-1],[43,-1],[40,-1],[38,-1],[35,-1],[33,-1],[26,-1],[24,-1],[17,-1],[15,-1],[8,-1],[6,-1]],"name":"Three-tier square spiral","category":"3D geometry","kind":"Motion sampled","motionSampled":true,"yaw":0.7,"pitch":0.5,"order":[67,65,64,62,61,59,58,56,55,53,50,48,45,43,40,38,35,33,26,24,17,15,8,6]},
+ {"code":[1,3,3,1,3,1,1,3,1,3,3,1,3,1,1,3,1,3,3,0,0,0,0,0,0,2,3,1,3,3,1,3,1,1,3,1,3,3,1,3,1,1,3,1,3,3,0,0,0,0,0,0,1,1,3,1,3,3,1,3,1,1,3,1,3,3,1,3,1,1,3],"moves":[[0,1],[1,-1],[2,-1],[3,1],[4,-1],[6,1],[5,1],[7,-1],[8,1],[10,-1],[9,-1],[11,1],[12,-1],[14,1],[15,-1],[16,1],[13,1],[18,-1],[17,-1],[26,-1],[25,-2],[27,1],[29,-1],[28,-1],[30,1],[31,-1],[33,1],[32,1],[34,-1],[35,1],[37,-1],[36,-1],[38,1],[39,-1],[41,1],[42,-1],[43,1],[45,-1],[40,1],[44,-1],[52,1],[53,1],[54,-1],[55,1],[57,-1],[58,1],[56,-1],[59,-1],[61,1],[60,1],[62,-1],[65,-1],[63,1],[66,1],[67,-1],[64,-1],[69,1],[68,1],[70,-1]],"name":"Three open ball clusters","category":"3D geometry","kind":"Motion sampled","motionSampled":true,"yaw":0.7,"pitch":0.5,"order":[0,1,2,3,4,6,5,7,8,10,9,11,12,14,15,16,13,18,17,26,25,27,29,28,30,31,33,32,34,35,37,36,38,39,41,42,43,45,40,44,52,53,54,55,57,58,56,59,61,60,62,65,63,66,67,64,69,68,70]},
  {"name":"Quarter-turn zigzag","category":"3D geometry","kind":"Motion sampled","code":[0,1,0,0,1,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,0],"order":[1,4,6,8,11,13,15,18,20,22,25,27,29,32,34,36,39,41,43,46,48,50,53,55,57,60,62,64,67,69],"motionSampled":true,"yaw":0.7,"pitch":0.5},
  {"name":"Folded ribbon lattice","category":"3D geometry","kind":"Motion sampled","code":[2,0,1,2,0,0,0,2,0,1,2,0,0,0,2,0,1,2,0,0,0,2,0,1,2,0,0,0,2,0,1,2,0,0,0,2,0,1,2,0,0,0,2,0,1,2,0,0,0,2,0,1,2,0,0,0,2,0,1,2,0,0,0,2,0,1,2,0,0,0,2],"order":[0,2,3,7,9,10,14,16,17,21,23,24,28,30,31,35,37,38,42,44,45,49,51,52,56,58,59,63,65,66,70],"motionSampled":true,"yaw":0.7,"pitch":0.5},
  {"name":"Interleaved staircase","category":"3D geometry","kind":"Motion sampled","code":[0,0,0,3,1,1,0,0,0,3,0,2,3,0,0,0,0,3,1,1,0,0,0,3,0,2,3,0,0,0,0,3,1,1,0,0,0,3,0,2,3,0,0,0,0,3,1,1,0,0,0,3,0,2,3,0,0,0,0,3,1,1,0,0,0,3,0,2,3,0,0],"order":[68,67,65,61,60,59,54,53,51,47,46,45,40,39,37,33,32,31,26,25,23,19,18,17,12,11,9,5,4,3],"motionSampled":true,"yaw":0.7,"pitch":0.5},
@@ -87,5 +102,45 @@ const presets=[
  {name:"Three-dimensional wave",kind:"Intermediate",code:pattern([[12,1],[20,1],[28,3],[36,3],[44,1],[52,1],[60,3]])},
  {name:"Staircase",kind:"Intermediate",code:pattern([[10,1],[18,3],[26,1],[34,3],[42,1],[50,3],[58,1],[66,3]])}
 ];
+// Independently checked original recipes; not matched to playlist videos.
+const sampledNames=new Set(["Quarter-turn zigzag", "Folded ribbon lattice", "Interleaved staircase", "Twisted column", "Layered helical column", "Offset wave", "Square spring", "Diagonal folded column", "Open 3D wave", "Raised zigzag", "Triangular twist ladder", "Compact toy pistol (gun)", "Toy pistol (gun) outline", "Giraffe outline", "Dog outline", "Duck outline", "Turtle outline", "Car outline", "Rocket outline", "Sailboat outline", "Robot outline", "Tree outline", "Square frame", "Rectangle frame", "Pixel heart", "Fish outline", "House outline", "Arrow outline", "Letter U", "Letter L", "Letter S", "Square spiral", "Lightning bolt", "Key outline", "Straight snake", "Single elbow", "Twisted ribbon", "Zigzag", "Three-dimensional wave", "Staircase", "Camel outline", "Rabbit outline", "Truck outline", "Crown outline", "Butterfly outline"]);
+const revisedMoves={"Camel outline":[[21,-2],[66,-2],[52,-2],[68,-2],[25,-2],[35,-2],[33,-2],[30,-2],[3,-2],[54,-2],[45,-2],[59,-2],[49,-2],[41,-2],[7,-2],[14,-2],[18,-2],[63,-2],[9,-2]],"Rabbit outline":[[46,-2],[51,-2],[53,-2],[16,-2],[22,-2],[66,-2],[57,-2],[25,-2],[7,-2],[13,-2],[33,-2],[42,-2],[62,-2],[36,-2],[5,-2]],"Truck outline":[[47,-2],[24,-2],[68,-2],[61,-2],[63,-2],[11,-2],[50,-2],[45,-2],[54,-2],[43,-2],[30,-2],[34,-2]],"Crown outline":[[19,-2],[16,-2],[46,-2],[43,-2],[39,-2],[25,-2],[12,-2],[36,-2],[9,-2],[30,-2],[55,-2]],"Butterfly outline":[[21,-2],[61,-2],[39,-2],[41,-2],[32,-2],[57,-2],[68,-2],[50,-2],[7,-2],[12,-2],[54,-2],[25,-2],[47,-2],[18,-2],[64,-2]]};
+for(const p of presets){if(sampledNames.has(p.name)){p.motionSampled=true;p.kind="Motion sampled";}if(revisedMoves[p.name])p.moves=revisedMoves[p.name];}
 function solutionOrder(code){const match=presets.find(p=>p.code.every((v,i)=>v===code[i]));return match?.order?.slice()??code.flatMap((v,i)=>v?[i]:[])}
-if(typeof module!=='undefined')module.exports={model,collisions,presets,zero,pattern,overlap,solutionOrder};
+// Signed, zero-based quarter turns allow repeated joints and temporary detours.
+const mod4=v=>((v%4)+4)%4;
+function recipeMoves(code){
+ const p=presets.find(p=>p.code.every((v,i)=>v===code[i]));
+ return p?.moves?.map(m=>m.slice())??solutionOrder(code).map(j=>[j,code[j]===3?-1:code[j]]);
+}
+function applyMove(code,move){
+ const [j,d]=move;if(!Number.isInteger(j)||j<0||j>=71||![-2,-1,1,2].includes(d))throw Error('Invalid signed joint turn');
+ const next=code.slice();next[j]=mod4(next[j]+d);return next;
+}
+function verifyMoves(moves){
+ if(!Array.isArray(moves)||moves.length>300)throw Error('Use at most 300 ordered turns');
+ let state=zero();
+ for(let n=0;n<moves.length;n++){
+  const [j,d]=moves[n],next=applyMove(state,moves[n]);
+  const samples=6*Math.abs(d);
+  for(let i=1;i<=samples;i++){const pose=state.slice();pose[j]+=d*i/samples;const cl=collisions(model(pose));if(cl.length)return {ok:false,step:n+1,joint:j+1,angle:d*i/samples*90,pairs:cl};}
+  state=next;
+ }
+ return {ok:true,code:state};
+}
+// Joint notation: 1..71, or piece notation: 2..72 (moving piece).
+// Directions use this simulator's right-hand convention, not an assumed wiki viewpoint.
+function parseRecipe(text,numbering='joint'){
+ if(!['joint','piece'].includes(numbering))throw Error('Unknown numbering convention');
+ const tokens=text.trim().split(/[ ,;\s]+/).filter(Boolean);
+ if(!tokens.length||tokens.length>300)throw Error('Enter 1 to 300 turns');
+ return tokens.map((token,i)=>{
+  const m=/^(\d{1,2})(\+2|-2|\+|-|x)$/i.exec(token);
+  if(!m)throw Error('Invalid turn '+(i+1)+': '+token);
+  const j=Number(m[1])-(numbering==='piece'?2:1);
+  if(j<0||j>=71)throw Error('Number out of range at turn '+(i+1));
+  return [j,{'+':1,'-':-1,'+2':2,'-2':-2,x:2}[m[2].toLowerCase()]];
+ });
+}
+function formatRecipe(moves){return moves.map(([j,d])=>(j+1)+({'1':'+','-1':'-','2':'+2','-2':'-2'}[d])).join(' ')}
+if(typeof module!=='undefined')module.exports={model,collisions,presets,zero,pattern,overlap,solutionOrder,recipeMoves,applyMove,verifyMoves,parseRecipe,formatRecipe};
