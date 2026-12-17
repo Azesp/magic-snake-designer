@@ -5,7 +5,7 @@ const base=Array.from({length:72},(_,i)=>{
  const k=Math.floor(i/2), s=i%2?-1:1, x=-k,y=k+(i%2);
  return {v:[[x,y,0],[x+s,y,0],[x,y+s,0],[x,y,1],[x+s,y,1],[x,y+s,1]],pivot:i%2?[x-.5,y,.5]:[x,y+.5,.5],axis:i%2?[0,1,0]:[-1,0,0]};
 });
-function turn(v,a,theta){const c=Math.cos(theta),s=Math.sin(theta);return add(add(mul(v,c),mul(cross(a,v),s)),mul(a,dot(a,v)*(1-c)))}
+function turn(v,a,theta){a=unit(a);const c=Math.cos(theta),s=Math.sin(theta);return add(add(mul(v,c),mul(cross(a,v),s)),mul(a,dot(a,v)*(1-c)))}
 function model(code){
  let basis=[[1,0,0],[0,1,0],[0,0,1]], t=[0,0,0]; const rotate=v=>[0,1,2].map(j=>basis.reduce((sum,b,i)=>sum+b[j]*v[i],0)), transform=v=>add(rotate(v),t);
  return base.map((p,i)=>{
@@ -30,7 +30,14 @@ function pattern(entries){const c=zero();for(const [j,t] of entries)c[j-1]=t;ret
 // Original planar outline recipes: indices are one-based connector numbers.
 // Order is intentionally not always ascending: the stable intermediate poses were checked.
 const outline=(name,joints,order,quarter=0,category='Geometry')=>({name,category,kind:joints.length>7?'Advanced':'Beginner',code:pattern(joints.map(j=>[j,2])),order:order.map(j=>j-1),yaw:Math.PI*3/4+quarter*Math.PI/2,pitch:0});
+// Original volumetric designs; sampled motion is separate from stable pose validity.
 const presets=[
+ {"name":"Compact toy pistol (gun)","category":"Compact 3D","kind":"Motion sampled","code":[2,0,0,2,3,1,1,2,3,0,2,0,1,3,1,2,1,1,1,0,1,0,2,0,3,1,1,0,3,1,3,2,0,3,0,0,1,2,0,3,1,3,3,1,2,0,3,1,2,0,0,3,2,0,1,3,0,3,2,0,3,1,2,0,1,3,0,3,2,3,1],"order":[30,31,36,43,33,40,46,29,47,44,26,54,25,51,52,42,22,48,37,28,39,41,6,20,17,13,5,10,4,0,8,7,57,12,3,14,16,60,58,15,18,61,24,69,55,67,68,62,64,65,70],"motionSampled":true,"yaw":0,"pitch":0.45},
+ {"name":"Compact camel","category":"Compact 3D","kind":"Experimental 3D","code":[0,0,0,2,1,1,1,3,1,2,0,1,0,0,3,3,2,0,1,2,3,0,2,0,3,1,0,1,2,3,2,1,0,1,0,2,0,3,1,0,2,0,2,0,2,3,2,1,2,0,2,0,1,0,1,2,3,2,1,1,1,0,0,2,3,1,3,2,0,2,1],"order":[33,27,38,37,30,29,31,40,48,20,44,35,45,56,22,42,25,24,55,46,47,11,58,19,14,28,18,50,57,15,16,52,60,7,54,8,5,6,59,63,70,3,67,65,4,9,64,66,69],"motionSampled":false,"yaw":0,"pitch":0.45},
+ {"name":"Rounded block","category":"Compact 3D","kind":"Experimental 3D","code":[2,3,1,0,2,0,3,1,0,0,3,2,0,2,0,1,3,2,0,0,3,0,2,3,1,3,0,1,3,1,0,0,3,3,0,3,3,0,2,1,2,1,2,3,0,3,1,0,3,3,2,1,0,0,2,0,1,1,3,1,0,3,1,3,0,2,0,2,2,0,0],"order":[35,42,32,40,25,24,39,36,50,27,29,48,46,23,41,28,51,38,43,16,57,45,22,20,54,33,56,49,11,62,7,17,58,59,13,15,0,67,65,10,6,63,68,2,1,4,61],"motionSampled":false,"yaw":0.65,"pitch":0.45},
+ {"name":"Compact brick","category":"Compact 3D","kind":"Experimental 3D","code":[0,2,1,3,0,2,0,2,1,3,0,2,0,1,3,3,3,3,2,0,2,3,2,1,2,0,0,3,1,2,0,0,2,3,3,1,3,3,2,1,2,0,1,0,2,1,3,1,2,0,1,0,2,2,0,3,3,0,2,0,3,2,3,2,0,2,2,0,2,0,3],"order":[38,37,34,40,29,28,32,36,22,35,20,33,27,42,50,52,39,46,48,23,45,44,21,60,15,14,16,56,58,63,18,24,9,13,55,17,47,53,61,7,66,8,62,1,2,68,3,11,5,70,65],"motionSampled":false,"yaw":0.65,"pitch":0.45},
+ {"name":"Compact rocket","category":"Compact 3D","kind":"Experimental 3D","code":[3,3,3,0,3,2,1,2,3,3,1,1,2,3,2,0,0,1,1,3,1,1,3,1,2,0,2,1,2,3,0,3,3,2,3,1,0,3,1,0,1,3,1,0,0,3,2,0,0,2,1,2,3,0,1,3,3,2,1,0,2,3,2,1,0,1,3,0,3,0,2],"order":[32,22,40,35,34,27,31,38,20,42,33,49,24,51,21,45,29,52,18,19,10,37,50,26,41,56,23,9,54,28,46,11,55,17,14,57,58,12,65,13,60,8,6,63,4,0,66,5,7,68,62,70,2,61,1],"motionSampled":false,"yaw":0,"pitch":0.45},
+ {"name":"Compact dog","category":"Compact 3D","kind":"Experimental 3D","code":[0,0,0,1,2,1,0,1,0,2,0,3,0,1,2,3,0,2,0,0,0,1,2,1,3,1,2,0,2,0,2,3,0,0,2,2,0,3,1,0,0,0,0,3,0,2,3,3,1,0,0,0,2,1,1,3,1,2,0,0,2,3,0,0,1,2,1,1,1,1,2],"order":[35,34,28,37,38,47,22,31,43,55,45,21,26,24,46,48,25,30,15,14,23,53,11,52,57,7,56,54,65,9,3,61,13,60,5,4,70,67,69,66,17,68,64],"motionSampled":false,"yaw":0,"pitch":0.45},
  outline("Toy pistol (gun) outline",[24, 29, 43, 51, 58, 66, 68],[24, 68, 29, 66, 43, 58, 51],0,"Objects"),
  outline("Camel outline",[4, 8, 10, 15, 19, 22, 26, 31, 34, 36, 42, 46, 50, 53, 55, 60, 64, 67, 69],[4, 69, 8, 67, 10, 64, 15, 60, 19, 55, 22, 53, 26, 50, 31, 46, 36, 42, 34],-1,"Animals"),
  outline("Giraffe outline",[4, 12, 22, 27, 30, 32, 42, 44, 50, 53, 57, 60, 64, 67],[4, 67, 12, 64, 22, 60, 30, 57, 32, 53, 27, 50, 42, 44],-1,"Animals"),

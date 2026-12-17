@@ -43,7 +43,7 @@ for(const p of presets){
  const canvas=document.createElement('canvas');const title=document.createElement('strong');title.textContent=p.name;
  const sub=document.createElement('small');const count=p.code.filter(Boolean).length;sub.textContent=p.kind+' · '+count+' turn'+(count===1?'':'s');
  load.append(canvas,title,sub);load.onclick=()=>choosePreset(p);
- const solution=document.createElement('button');solution.className='preset-solution';solution.textContent='Solution';solution.onclick=()=>{choosePreset(p);openGuide(p)};
+ const solution=document.createElement('button');solution.className='preset-solution';solution.textContent=p.category==='Compact 3D'&&!p.motionSampled?'Preview steps':'Solution';solution.onclick=()=>{choosePreset(p);openGuide(p)};
  card.append(load,solution);$('presets').append(card);tiles.push([canvas,model(p.code),p,card]);
 }
 function drawTiles(){tiles.forEach(([c,ps,p,card])=>{if(!card.hidden)draw(c,ps,{yaw:p.yaw??Math.PI*3/4,pitch:p.pitch??.65,zoom:.96,focus:false})})}
@@ -60,10 +60,11 @@ function gDraw(){draw($('guideCanvas'),gParts,guideCam,step?steps[step-1]:steps[
 function stepCode(k){let c=zero();steps.slice(0,k).forEach(j=>c[j]=target[j]);return c}
 function instruction(j){return 'Hold piece '+(j+1)+' ('+colorNames[j%6]+'). Rotate piece '+(j+2)+' ('+colorNames[(j+1)%6]+') '+(target[j]===3?'90° in the negative direction':target[j]*90+'° in the positive direction')+'.'}
 function renderRecipe(){
+ const preset=presets.find(p=>p.code.every((v,i)=>v===target[i]));
  const list=$('recipeList');list.replaceChildren();
  let working=zero(),blocked=0;for(const [n,j] of steps.entries()){working[j]=target[j];const cl=collisions(model(working));if(cl.length)blocked++;
  const li=document.createElement('li');li.textContent='Joint '+(j+1)+': '+instruction(j)+(cl.length?' · Overlap warning':'');li.dataset.step=String(n+1);list.append(li)}
- $('recipeStatus').textContent=steps.length?(blocked?blocked+' intermediate pose(s) overlap. Rearrangement may be necessary.':'All listed stable poses are overlap-free in the simulator. Physical motion is not certified.'):'No turns needed. The snake is already straight.';
+ $('recipeStatus').textContent=steps.length?(blocked?blocked+' intermediate pose(s) overlap. Rearrangement may be necessary.':(preset?.motionSampled?'All turns checked at 15° intervals in the simulator. Continuous motion and physical fit are not certified.':preset?.category==='Compact 3D'?'Experimental: stationary poses are overlap-free, but this order has not passed sampled motion checks. Do not force your physical puzzle.':'All listed stable poses are overlap-free in the simulator. Physical motion is not certified.')):'No turns needed. The snake is already straight.';
 }
 function guideUpdate(){const j=step?steps[step-1]:steps[0],c=stepCode(step),cl=collisions(model(c));$('guideStep').textContent='Step '+step+' of '+steps.length+(cl.length?' · '+cl.length+' overlapping pairs':'');$('progressBar').style.width=(steps.length?step/steps.length*100:100)+'%';$('guideText').textContent=!steps.length?'This design is already straight.':!step?'Start with all 72 pieces straight. Press Next to begin.': 'Joint '+(j+1)+': '+instruction(j)+(step===steps.length?' Shape complete!':'');$('guidePrev').disabled=busy||step===0;$('guideNext').disabled=busy||step===steps.length;$('guidePlay').disabled=!steps.length;$('guidePlay').textContent=playing?'Pause':'Play';Array.from($('recipeList').children).forEach((li,i)=>{li.classList.toggle('complete',i<step);li.classList.toggle('current',i===step-1)});gDraw();}
 function stopPlay(){playing=false;clearTimeout(playTimer);guideUpdate()}

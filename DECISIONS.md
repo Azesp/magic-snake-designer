@@ -7,3 +7,5 @@
 - #3 adds 12 independent planar outlines (square, rectangle, heart, fish, house, arrow, U, L, S, spiral, block lightning and key) and direct solution actions. Orders are verified static poses, not proof of swept-path feasibility. No external source or workflow dependency additions.
 
 - Owner additional #3 scope: 18 new stylized outlines including non-firing toy pistol puzzle, camel, giraffe, dog, duck, elephant, rabbit, turtle, dinosaur, butterfly, car, truck, airplane, rocket, sailboat, robot, crown and tree. Search and category filters. All recipes use all 72 pieces and no copied external designs.
+
+#5: owner supplied Snake Lord channel/playlist. Link to original video sources without extracting or copying their shape codes, video, thumbnails or instructions. Keep original compact approximations explicitly separate, and distinguish sampled motion from stationary checks.
